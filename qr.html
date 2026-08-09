@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <h2>Digital Challan QR Code</h2>
+
+    <p>
+        Vehicle Number:
+        <strong>{{ violation.vehicle_number }}</strong>
+    </p>
+
+    <p>
+        Violation:
+        <strong>{{ violation.violation_type }}</strong>
+    </p>
+
+    <img
+        src="{{ url_for(
+            'static',
+            filename='qrcodes/violation_' + violation.id|string + '.png'
+        ) }}"
+        width="300"
+        alt="QR Code">
+
+    <br><br>
+
+    <a href="/history"
+       class="btn btn-secondary">
+        Back to History
+    </a>
+
+</div>
+
+{% endblock %}

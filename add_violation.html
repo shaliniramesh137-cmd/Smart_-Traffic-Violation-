@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card mx-auto" style="max-width: 700px;">
+
+        <div class="card-header">
+            <h3 class="mb-0">Add New Violation</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" action="/add">
+
+                <!-- Vehicle Number -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Vehicle Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="vehicle_number"
+                        class="form-control"
+                        placeholder="Example: TN45AB1234"
+                        required>
+
+                </div>
+
+
+                <!-- Violation Type -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Violation Type
+                    </label>
+
+                    <select
+                        name="violation_type"
+                        class="form-select"
+                        required>
+
+                        <option value="">
+                            Select Violation
+                        </option>
+
+                        <option value="Overspeeding">
+                            Overspeeding
+                        </option>
+
+                        <option value="No Helmet">
+                            No Helmet
+                        </option>
+
+                        <option value="Signal Jump">
+                            Signal Jump
+                        </option>
+
+                        <option value="Drunk Driving">
+                            Drunk Driving
+                        </option>
+
+                        <option value="No Seat Belt">
+                            No Seat Belt
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Location -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        name="location"
+                        class="form-control"
+                        placeholder="Example: Karur"
+                        required>
+
+                </div>
+
+
+                <!-- Date -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="date"
+                        class="form-control"
+                        required>
+
+                </div>
+
+
+                <!-- Fine Amount -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Fine Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        name="fine_amount"
+                        class="form-control"
+                        placeholder="Example: 500"
+                        min="0"
+                        required>
+
+                </div>
+
+
+                <!-- Buttons -->
+
+                <button
+                    type="submit"
+                    class="btn btn-success">
+                    Save Violation
+                </button>
+
+                <a
+                    href="/history"
+                    class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

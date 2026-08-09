@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- Page Title -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            Violation History
+        </h2>
+
+        <a href="/add" class="btn btn-success">
+            + Add New Violation
+        </a>
+
+    </div>
+
+
+    <!-- Search and Filter -->
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <form method="GET"
+                  action="/history"
+                  class="row g-3">
+
+                <!-- Vehicle Search -->
+                <div class="col-md-4">
+
+                    <label class="form-label">
+                        Vehicle Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search Vehicle Number"
+                        value="{{ request.args.get('search', '') }}">
+
+                </div>
+
+
+                <!-- Status Filter -->
+                <div class="col-md-3">
+
+                    <label class="form-label">
+                        Payment Status
+                    </label>
+
+                    <select
+                        name="status"
+                        class="form-select">
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="Unpaid"
+                            {% if request.args.get('status') == 'Unpaid' %}
+                            selected
+                            {% endif %}>
+                            Unpaid
+                        </option>
+
+                        <option value="Paid"
+                            {% if request.args.get('status') == 'Paid' %}
+                            selected
+                            {% endif %}>
+                            Paid
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Violation Filter -->
+                <div class="col-md-3">
+
+                    <label class="form-label">
+                        Violation Type
+                    </label>
+
+                    <select
+                        name="violation_type"
+                        class="form-select">
+
+                        <option value="">
+                            All Violations
+                        </option>
+
+                        <option value="Overspeeding"
+                            {% if request.args.get('violation_type') == 'Overspeeding' %}
+                            selected
+                            {% endif %}>
+                            Overspeeding
+                        </option>
+
+                        <option value="No Helmet"
+                            {% if request.args.get('violation_type') == 'No Helmet' %}
+                            selected
+                            {% endif %}>
+                            No Helmet
+                        </option>
+
+                        <option value="Signal Jump"
+                            {% if request.args.get('violation_type') == 'Signal Jump' %}
+                            selected
+                            {% endif %}>
+                            Signal Jump
+                        </option>
+
+                        <option value="Drunk Driving"
+                            {% if request.args.get('violation_type') == 'Drunk Driving' %}
+                            selected
+                            {% endif %}>
+                            Drunk Driving
+                        </option>
+
+                        <option value="No Seat Belt"
+                            {% if request.args.get('violation_type') == 'No Seat Belt' %}
+                            selected
+                            {% endif %}>
+                            No Seat Belt
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Search Button -->
+                <div class="col-md-2 d-flex align-items-end">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Violation Table -->
+    <div class="card">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Vehicle Number</th>
+
+                            <th>Violation</th>
+
+                            <th>Location</th>
+
+                            <th>Date</th>
+
+                            <th>Fine Amount</th>
+
+                            <th>Status</th>
+
+                            <th>QR Code</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% if violations %}
+
+                            {% for v in violations %}
+
+                            <tr>
+
+                                <!-- ID -->
+                                <td>
+                                    {{ v.id }}
+                                </td>
+
+
+                                <!-- Vehicle Number -->
+                                <td>
+                                    <strong>
+                                        {{ v.vehicle_number }}
+                                    </strong>
+                                </td>
+
+
+                                <!-- Violation -->
+                                <td>
+                                    {{ v.violation_type }}
+                                </td>
+
+
+                                <!-- Location -->
+                                <td>
+                                    {{ v.location }}
+                                </td>
+
+
+                                <!-- Date -->
+                                <td>
+                                    {{ v.date }}
+                                </td>
+
+
+                                <!-- Fine -->
+                                <td>
+                                    ₹{{ v.fine_amount }}
+                                </td>
+
+
+                                <!-- Status -->
+                                <td>
+
+                                    {% if v.status == "Paid" %}
+
+                                        <span class="badge bg-success">
+                                            Paid
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-danger">
+                                            Unpaid
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- QR Code -->
+                                <td>
+
+                                    <a
+                                        href="/qr/{{ v.id }}"
+                                        class="btn btn-sm btn-primary">
+
+                                        Generate QR
+
+                                    </a>
+
+                                </td>
+
+
+                                <!-- Actions -->
+                                <td>
+
+                                    <a
+                                        href="/edit/{{ v.id }}"
+                                        class="btn btn-sm btn-success mb-1">
+
+                                        Update
+
+                                    </a>
+
+
+                                    <a
+                                        href="/status/{{ v.id }}"
+                                        class="btn btn-sm btn-info mb-1">
+
+                                        View
+
+                                    </a>
+
+
+                                    <a
+                                        href="/delete/{{ v.id }}"
+                                        class="btn btn-sm btn-danger mb-1"
+                                        onclick="return confirm('Are you sure you want to delete this violation?');">
+
+                                        Delete
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+
+                                <td
+                                    colspan="9"
+                                    class="text-center">
+
+                                    <strong>
+                                        No violations found
+                                    </strong>
+
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

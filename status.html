@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Violation Status</title>
+</head>
+
+<body>
+
+    <h1>Traffic Violation Details</h1>
+
+    <p>
+        <b>Vehicle Number:</b>
+        {{ violation.vehicle_number }}
+    </p>
+
+    <p>
+        <b>Violation Type:</b>
+        {{ violation.violation_type }}
+    </p>
+
+    <p>
+        <b>Location:</b>
+        {{ violation.location }}
+    </p>
+
+    <p>
+        <b>Date:</b>
+        {{ violation.date }}
+    </p>
+
+    <p>
+        <b>Fine Amount:</b>
+        ₹{{ violation.fine_amount }}
+    </p>
+
+    <p>
+        <b>Payment Status:</b>
+        {{ violation.status }}
+    </p>
+
+</body>
+</html>
